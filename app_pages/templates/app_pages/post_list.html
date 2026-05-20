@@ -1,0 +1,46 @@
+{% extends 'app_pages/base.html' %}
+{% load humanize %}
+
+{% block content %}
+<h1 class="mb-4" style="color: #d4af37;">Novedades en CodinApp</h1>
+
+<div class="row">
+    {% for post in posts %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm bg-dark border-secondary">
+            {% if post.imagen %}
+                <img src="{{ post.imagen.url }}" class="card-img-top" alt="{{ post.titulo }}" style="height: 250px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top d-flex align-items-center justify-content-center bg-black" style="height: 250px; border-bottom: 1px solid #d4af37;">
+                    <div class="text-center">
+                        <i class="bi bi-cpu text-warning" style="font-size: 3.5rem;"></i>
+                        <p class="text-warning mt-2" style="font-family: monospace; letter-spacing: 2px;">LEOPARX</p>
+                    </div>
+                </div>
+            {% endif %}
+            
+            <div class="card-body">
+                <h5 class="card-title" style="color: #d4af37;">{{ post.titulo }}</h5>
+                {% if post.subtitulo and post.subtitulo != "None" %}
+                    <p class="card-text" style="color: #00d1b2; font-size: 0.9rem;">
+                        {{ post.subtitulo|truncatechars:60 }}
+                    </p>
+                {% endif %}
+                <p class="card-text text-light small">{{ post.cuerpo|safe|truncatewords:15 }}</p>
+            </div>
+
+            <div class="card-footer text-muted d-flex justify-content-between align-items-center border-secondary">
+                <small style="font-size: 0.75rem;">
+                    {{ post.fecha_creacion|naturaltime }} | Por: <strong>{{ post.autor }}</strong>
+                </small>
+                <a href="{% url 'post_detail' post.pk %}" class="btn btn-sm btn-outline-warning">
+    Leer más <i class="bi bi-chevron-right"></i>
+</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-white-50">Aún no hay publicaciones. ¡Sé el primero!</p>
+    {% endfor %}
+</div>
+{% endblock %}

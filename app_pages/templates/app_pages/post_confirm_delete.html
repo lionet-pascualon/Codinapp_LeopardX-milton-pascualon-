@@ -1,0 +1,14 @@
+{% extends 'app_pages/base.html' %}
+
+{% block content %}
+<div class="card p-4">
+    <h2 class="text-danger">¿Eliminar post?</h2>
+    <p>Estás a punto de borrar: <strong>{{ object.titulo }}</strong>. Esta acción no tiene vuelta atrás.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar definitivamente</button>
+        <a href="{% url 'post_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

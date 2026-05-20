@@ -1,0 +1,96 @@
+{% extends 'app_pages/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card bg-dark text-white p-4 border-warning shadow">
+        <h2 class="mb-4" style="color: #d4af37;">Nuevo Mensaje</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+        <div class="mb-3 position-relative">
+    <label class="form-label" style="color: #d4af37;">Destinatario:</label>
+    
+    <input type="text" 
+           id="user-input"
+           name="receptor_nombre" 
+           class="form-control bg-dark text-white border-warning" 
+           placeholder="Empieza a escribir..." 
+           autocomplete="new-password" 
+           onkeyup="filtrarUsuarios()"
+           required>
+    
+    <div id="results-list" class="list-group position-absolute w-100 shadow-lg" 
+         style="z-index: 1000; display: none; max-height: 200px; overflow-y: auto; background-color: #1a1a1a;">
+        {% for u in usuarios %}
+            <button type="button" 
+                    class="list-group-item list-group-item-action bg-dark text-white border-secondary user-item" 
+                    style="border-radius: 0;"
+                    onclick="seleccionarUsuario('{{ u.username }}')">
+                {{ u.username }}
+            </button>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function filtrarUsuarios() {
+    let input = document.getElementById('user-input').value.toLowerCase();
+    let list = document.getElementById('results-list');
+    let items = document.getElementsByClassName('user-item');
+    let sugerenciasEncontradas = 0;
+
+    if (input.length > 0) {
+        list.style.display = 'block';
+        for (let i = 0; i < items.length; i++) {
+            if (items[i].innerText.toLowerCase().includes(input)) {
+                items[i].style.display = 'block';
+                sugerenciasEncontradas++;
+            } else {
+                items[i].style.display = 'none';
+            }
+        }
+    } else {
+        list.style.display = 'none';
+    }
+}
+
+function seleccionarUsuario(nombre) {
+    document.getElementById('user-input').value = nombre;
+    document.getElementById('results-list').style.display = 'none';
+}
+
+// Cerrar la lista si haces clic afuera
+document.addEventListener('click', function(e) {
+    if (e.target.id !== 'user-input') {
+        document.getElementById('results-list').style.display = 'none';
+    }
+});
+</script>
+
+            <div class="mb-3">
+                <label class="form-label" style="color: #d4af37;">Tu mensaje:</label>
+                <textarea name="contenido" class="form-control bg-dark text-white border-warning" 
+                          rows="4" 
+                          placeholder="Escribe aquí..." 
+                          required></textarea>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                <button type="submit" class="btn btn-primary px-5">
+                    Enviar 🚀
+                </button>
+                <a href="{% url 'bandeja_entrada' %}" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+        {% if error %}
+            <div class="alert alert-danger mt-3 bg-danger text-white border-0">
+                <i class="bi bi-exclamation-triangle"></i> {{ error }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'app_pages/base.html' %}
+{% load humanize %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <article class="p-4" style="background-color: transparent; color: white;">
+            <h1 class="display-4" style="color: #d4af37;">{{ post.titulo }}</h1>
+            {% if post.subtitulo %}
+                <h4 class="mb-3" style="color: #00d1b2; font-weight: 300;">{{ post.subtitulo }}</h4>
+            {% endif %}
+            <hr style="border-color: #d4af37;">
+
+            {% if post.imagen %}
+                <img src="{{ post.imagen.url }}" class="img-fluid rounded mb-4 shadow" alt="{{ post.titulo }}" style="width: 100%; max-height: 500px; object-fit: cover;">
+            {% endif %}
+
+            <div class="post-body mb-5" style="font-size: 1.1rem; line-height: 1.8;">
+                {{ post.cuerpo|safe }}
+            </div>
+
+            <div class="card-footer border-top pt-3 text-end text-muted">
+                <p class="mb-0"><strong>Publicado por:</strong> {{ post.autor }} | {{ post.fecha_creacion|naturaltime }}</p>
+            </div>
+
+            {% if user.is_authenticated and user == post.autor %}
+                <div class="mt-4 border-top pt-3 mb-3">
+    <a href="{% url 'post_update' post.pk %}" class="btn btn-warning btn-sm">
+        <i class="bi bi-pencil-square"></i> Editar
+    </a>
+    <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger btn-sm">
+        <i class="bi bi-trash3"></i> Eliminar
+    </a>
+</div>
+            {% endif %}
+        </article>
+        
+        <hr class="my-5" style="border-color: #d4af37;">
+
+        <h3 style="color: #d4af37;">Comentarios</h3>
+        {% for comentario in post.comentarios.all %}
+            <div class="card mb-3 p-3 bg-dark text-white border-secondary shadow-sm">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <strong class="text-info">{{ comentario.autor }}</strong>
+                        <p class="mt-2 mb-1">{{ comentario.texto }}</p>
+                    </div>
+                    <small class="text-muted">{{ comentario.fecha_creacion|naturaltime }}</small>
+                </div>
+
+                {% if user.is_authenticated and user == comentario.autor %}
+                    <div class="text-end">
+                        <a href="{% url 'comentario_delete' comentario.pk %}" class="btn btn-outline-danger btn-sm" style="font-size: 0.7rem;">Borrar</a>
+                    </div>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p class="text-white-50 italic">Todavía no hay comentarios. ¡Sé el primero! ✍️</p>
+        {% endfor %}
+
+        <hr style="border-color: #d4af37;">
+        
+        {% if user.is_authenticated %}
+            <h4 class="mt-4" style="color: #d4af37;">Deja tu comentario</h4>
+            <form method="post" class="mt-3">
+    {% csrf_token %}
+    <div class="mb-3 text-dark">
+        {{ form.as_p }}
+    </div>
+    <button type="submit" class="btn btn-warning w-100 fw-bold">
+        <i class="bi bi-chat-dots"></i> Enviar Comentario
+    </button>
+</form>
+        {% else %}
+            <p><a href="{% url 'login' %}" class="text-info">Inicia sesión</a> para comentar.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

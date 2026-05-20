@@ -1,0 +1,38 @@
+{% extends 'app_pages/base.html' %}
+
+{% block content %}
+<div class="container mt-3">
+    <div class="card bg-dark border-warning shadow-lg">
+        <div class="card-header border-warning d-flex align-items-center">
+            <i class="bi bi-person-circle text-warning fs-3 me-2"></i>
+            <h4 class="mb-0 text-white">Chat con <span class="text-info">{{ otro_usuario.username }}</span></h4>
+        </div>
+        
+        <div class="card-body chat-box bg-black p-3" style="height: 400px; overflow-y: auto; display: flex; flex-direction: column;">
+            {% for mensaje in mensajes %}
+                {% if mensaje.emisor == user %}
+                    <div class="align-self-end bg-warning text-black p-2 px-3 rounded-pill mb-2 shadow-sm" style="max-width: 75%;">
+                        {{ mensaje.contenido }}
+                        <div class="text-end" style="font-size: 0.6rem; opacity: 0.8;">{{ mensaje.fecha_envio|date:"H:i" }}</div>
+                    </div>
+                {% else %}
+                    <div class="align-self-start bg-secondary text-white p-2 px-3 rounded-pill mb-2 shadow-sm" style="max-width: 75%;">
+                        {{ mensaje.contenido }}
+                        <div class="text-start" style="font-size: 0.6rem; opacity: 0.8;">{{ mensaje.fecha_creacion|date:"H:i" }}</div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="card-footer border-warning">
+            <form method="post" class="d-flex gap-2">
+                {% csrf_token %}
+                <input type="text" name="contenido" class="form-control bg-dark text-white border-warning" placeholder="Escribe tu mensaje para {{ otro_usuario.username }}..." autocomplete="off" required>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send-fill"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

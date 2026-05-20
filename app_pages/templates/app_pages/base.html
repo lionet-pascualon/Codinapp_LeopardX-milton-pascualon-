@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodinApp - LeoparX Community</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* Estilo General - Negro y Dorado */
+        html, body { height: 100%; } /* Necesario para el footer */
+        
+        body { 
+            background-color: #0d0d0d; 
+            color: #e0e0e0; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, #b8860b, #d4af37);
+            z-index: 10000;
+            transition: width 0.2s ease-out;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+
+        .navbar { background-color: #1a1a1a; border-bottom: 2px solid #d4af37; }
+        .navbar-brand { color: #d4af37 !important; font-size: 1.5rem; }
+        
+        .text-primary, .text-warning { color: #d4af37 !important; }
+        .text-info { color: #f5deb3 !important; font-weight: bold; } 
+        .text-muted { color: #b8860b !important; }
+
+        .card { transition: all 0.3s ease; }
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: #d4af37 !important;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4) !important;
+        }
+
+        .btn-primary { background-color: #d4af37; border: none; color: black; font-weight: bold; }
+        .btn-primary:hover { background-color: #b8860b; color: white; }
+        
+        /* Esta clase hace la magia del footer */
+        .main-container { flex: 1 0 auto; margin-top: 20px; }
+        footer { flex-shrink: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'post_list' %}">
+                <i class="bi bi-cpu"></i> CODINAPP
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'post_list' %}"><i class="bi bi-house"></i> Inicio</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <span class="nav-link text-info">Hola, <strong>{{ user.username }}</strong></span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-warning" href="{% url 'bandeja_entrada' %}"><i class="bi bi-envelope"></i> Mensajes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'post_create' %}"><i class="bi bi-plus-square"></i> Crear Post</a>
+                        </li>
+                        <li class="nav-item">
+                            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link btn btn-link p-0 ps-3" style="text-decoration:none; color:rgba(255,255,255,.55);">Salir</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Entrar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold" href="{% url 'signup' %}" style="color: #d4af37;">Registrarse</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-4" style="border-top: 1px solid #d4af37;">
+        <p class="mb-0 small">&copy; 2026 CodinApp - LeoparX</p>
+        <div class="mt-2">
+            <a class="text-info text-decoration-none small" href="{% url 'about' %}"><i class="bi bi-person-circle"></i> Acerca de mí</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            if (height <= 0) {
+                document.getElementById("scroll-progress").style.width = "0%";
+            } else {
+                document.getElementById("scroll-progress").style.width = scrolled + "%";
+            }
+        });
+    </script>
+
+</body>
+</html>

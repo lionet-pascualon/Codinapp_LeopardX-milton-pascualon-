@@ -1,0 +1,23 @@
+{% extends 'app_pages/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-dark text-white border-primary shadow">
+                <div class="card-body p-4">
+                    <h2 class="text-primary mb-4 text-center">Crear cuenta en CodinApp</h2>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Registrarme</button>
+                    </form>
+                    <div class="mt-3 text-center">
+                        <small>¿Ya tienes cuenta? <a href="{% url 'login' %}" class="text-info">Inicia sesión aquí</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

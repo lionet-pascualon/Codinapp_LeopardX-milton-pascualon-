@@ -1,0 +1,21 @@
+{% extends 'app_pages/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="mb-4">Crear nuevo post en la comunidad</h2>
+            <form method="POST" enctype="multipart/form-data"> 
+                {% csrf_token %}
+                
+                {{ form.as_p }} <!-- Django dibuja el formulario solo -->
+                
+                <button type="submit" class="btn btn-primary w-100 mt-3">Publicar ahora</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Script necesario para que CKEditor se vea lindo -->
+{{ form.media }}
+{% endblock %}

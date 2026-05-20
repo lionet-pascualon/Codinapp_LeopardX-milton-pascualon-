@@ -1,0 +1,31 @@
+{% extends 'app_pages/base.html' %}
+
+{% block content %}
+<div class="container mt-3">
+    <h3 style="color: #d4af37;">Chat con {{ otro_usuario }}</h3>
+    
+    <div class="chat-box bg-black p-3 border border-secondary rounded mb-3" style="height: 450px; overflow-y: auto; display: flex; flex-direction: column;">
+        {% for mensaje in mensajes %}
+            {% if mensaje.emisor == user %}
+                <div class="align-self-end bg-warning text-black p-2 px-3 rounded-pill mb-2 shadow-sm" style="max-width: 70%;">
+                    {{ mensaje.contenido }}
+                    <div class="text-end" style="font-size: 0.6rem; opacity: 0.7;">{{ mensaje.fecha|date:"H:i" }}</div>
+                </div>
+            {% else %}
+                <div class="align-self-start bg-secondary text-white p-2 px-3 rounded-pill mb-2 shadow-sm" style="max-width: 70%;">
+                    {{ mensaje.contenido }}
+                    <div class="text-start" style="font-size: 0.6rem; opacity: 0.7;">{{ mensaje.fecha|date:"H:i" }}</div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <input type="text" name="contenido" class="form-control bg-dark text-white border-warning" placeholder="Escribe un mensaje..." required>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-send"></i>
+        </button>
+    </form>
+</div>
+{% endblock %}
